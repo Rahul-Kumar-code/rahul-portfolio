@@ -1,3 +1,4 @@
+import PrepPanel from '../components/dom/PrepPanel'
 import Hud from '../components/dom/Hud'
 import {profile as p} from '../content/profile'
 function Index({i}:{i:number}){
@@ -18,13 +19,13 @@ export default function Home(){
  </div></section>
  <section tabIndex={-1} id="about"><div className="sheet"><Index i={1}/><h2>{p.about}</h2><p>{p.school} · {p.dates} · {p.grade}</p><div className="row"><span>{p.focus}</span>{p.areas}</div></div></section>
  {p.projects.map((project,i)=><section tabIndex={-1} key={project.code} id={p.paths[i+2].split('/').pop()}><div className="sheet">
- <Index i={i+2}/><div className="project">
+ <Index i={i+2}/>{i===0?<PrepPanel/>:<div className="project">
  <div><h2>{p.sections[i+2]}</h2><h3>{project.tag}</h3><p>{project.description}</p>
  <div className="links"><a href={project.live}>{p.live} ↗</a><a href={project.code}>{p.code} ↗</a></div></div>
  <div><div className="row"><span>{p.sections[5]}</span>{project.tools}</div>
  <div className="row"><span>{p.part}</span>{p.todo}</div>
  <div className="row"><span>{p.media}</span>{p.todo}</div>
- <details><summary>{p.notes}</summary>{p.questions.map(q=><div className="row" key={q}><span>{q}</span>{p.todo}</div>)}</details></div></div>
+ <details><summary>{p.notes}</summary>{p.questions.map(q=><div className="row" key={q}><span>{q}</span>{p.todo}</div>)}</details></div></div>}
  </div></section>)}
  <section tabIndex={-1} id="stack"><div className="sheet"><Index i={5}/><h2>{p.sections[5]}</h2>{p.skills.map(([layer,list])=><div className="row" key={layer}><span>{layer}</span>{list}</div>)}</div></section>
  <section tabIndex={-1} id="log"><div className="sheet"><Index i={6}/><h2>{p.sections[6]}</h2>{p.log.map(([date,title,body,url])=><div className="row" key={title}><span>{date}</span><div><h3>{url?<a href={url}>{title} ↗</a>:title}</h3>{body}</div></div>)}</div></section>

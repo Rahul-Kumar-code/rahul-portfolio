@@ -100,3 +100,19 @@ h1{overflow-wrap:anywhere}
 }
 
 #contact .index{color:var(--fog)}
+#prep-ai button{cursor:pointer;font:400 .75rem/1.5 var(--plex,monospace);color:var(--signal-ink);min-height:44px}
+#prep-ai button:hover{text-decoration:underline;text-underline-offset:4px}
+#prep-ai .preview,#prep-ai .notes{width:100%;border-top:var(--rule);text-align:left;padding:12px 0}
+#prep-ai .preview{display:flex;gap:20px;align-items:center}
+.preview img{width:132px;max-width:42%;height:auto;border-radius:2px}
+#prep-ai dialog{margin:auto;padding:0 24px 24px;background:var(--ceramic);color:var(--ink);border:0;max-width:94vw;max-height:92svh;overscroll-behavior:contain}
+#prep-ai dialog::backdrop{background:rgb(16 19 22/.68)}
+#prep-ai dialog form{text-align:right}
+#prep-ai dialog img{width:auto;max-height:78svh;max-width:100%;height:auto;object-fit:contain}
+#prep-ai .drawer{margin:0 0 0 auto;height:100svh;max-height:100svh;width:min(94vw,520px);padding:24px 5vw}
+#prep-ai .drawer .row{display:flex;flex-direction:column;gap:8px}
+#prep-ai .drawer h3{margin:40px 0}
+html:has(dialog[open]){overflow:hidden}
+@media(max-width:760px){
+ #prep-ai button{scroll-margin-block:calc(25svh + 104px) 72px}
+}
