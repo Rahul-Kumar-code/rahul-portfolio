@@ -20,7 +20,7 @@ export default function ProjectPanel({index}:{index:number}){
   </div>
   <div>
    <div className="row"><span>{p.sections[5]}</span>{project.tools}</div>
-   <div className="row"><span>{p.part}</span>{p.todo}</div>
+   <div className="row"><span>{p.part}</span>{project.contribution}</div>
    <button className="preview" aria-haspopup="dialog" onClick={()=>preview.current?.showModal()}>{media}<span>{info.open} ⤢</span></button>
    <button className="notes" aria-haspopup="dialog" onClick={()=>notes.current?.showModal()}>{p.notes} +</button>
   </div>

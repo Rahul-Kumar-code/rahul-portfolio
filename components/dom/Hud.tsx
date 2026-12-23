@@ -30,7 +30,7 @@ export default function Hud(){
   return ()=>{window.removeEventListener('scroll',native);observer.disconnect();unsubscribe()}
  },[])
  return <><a className="skip" href="#main">{p.skip}</a>
- <header><a href="#hero" className="brand">{p.name}</a><nav>{p.nav.map(([label,url])=><a key={label} href={url} download={url.endsWith('.pdf')}>{label}</a>)}</nav></header>
+ <header><a href="#hero" className="brand">{p.name}</a><nav>{p.nav.map(([label,url])=><a key={label} href={url} target={url.startsWith('https://')?'_blank':undefined} rel={url.startsWith('https://')?'noopener noreferrer':undefined}>{label}</a>)}</nav></header>
  <footer><span ref={route}>{p.method} /</span><span ref={percent}>0%</span><button disabled>{p.sound}</button></footer>
  <Experience/></>
 }

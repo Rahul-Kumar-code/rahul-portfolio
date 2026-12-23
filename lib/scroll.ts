@@ -1,6 +1,6 @@
 import {createStore} from 'zustand/vanilla'
 
-export const scroll = createStore(() => ({progress:0, station:0}))
+export const scroll = createStore(() => ({progress:0, station:0, logPosition:0, layer:-1}))
 export const clock: {advance?: (time:number)=>void} = {}
 
 // The last viewport of each section carries the camera into the next stop.

@@ -67,7 +67,9 @@ export default function Experience(){
    if(width!==innerWidth||height!==innerHeight)return
    lastY=progress*end
    const station=stationAt(progress*end,tops,innerHeight)
-   scroll.setState({progress,station})
+   const distance=Math.max(1,tops[7]-tops[6]-innerHeight)
+   const logPosition=Math.min(1,Math.max(0,(lastY-tops[6])/distance))
+   scroll.setState({progress,station,logPosition})
    if(debug.current)debug.current.value=progress.toFixed(4)+' / '+station.toFixed(3)
   }
   const trigger=ScrollTrigger.create({start:0,end:'max',onUpdate:publish,onRefresh:publish})
@@ -96,9 +98,16 @@ export default function Experience(){
   observer.observe(document.body)
   sections.forEach(s=>observer.observe(s))
   lenis.on('scroll',ScrollTrigger.update)
+  let rendered=false
   function tick(seconds:number){
    lenis.raf(seconds*1000)
-   clock.advance?.(seconds)
+   if(!clock.advance)return
+   clock.advance(seconds)
+   // Swap the poster only after the canvas has drawn its first frame.
+   if(!rendered){
+    document.body.classList.add('scene-ready')
+    rendered=true
+   }
   }
   gsap.ticker.add(tick)
   function jump(){
@@ -127,7 +136,7 @@ export default function Experience(){
    gsap.ticker.remove(tick)
    trigger.kill()
    lenis.destroy()
-   document.body.classList.remove('journey')
+   document.body.classList.remove('journey','scene-ready')
   }
  },[active])
  if(!active)return null
