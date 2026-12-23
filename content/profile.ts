@@ -6,7 +6,9 @@ export const profile = {
  sections:["Hero","About","Prep AI","Vyntra","Attendify","Stack","Log","Contact"],
  paths:["/","/about","/projects/prep-ai","/projects/vyntra","/projects/attendify","/stack","/log","/contact"],
  method:"GET",about:"B.Tech Information Technology",school:"USICT, GGSIPU Delhi",dates:"2023–2027",grade:"CGPA 8.03",focus:"Focus",areas:"React, Node.js, MongoDB, DSA in C++",
- prep:{question:"QUESTION",answer:"MODEL ANSWER",open:"View interview Q&A",alt:"Prep AI interview questions with the Node.js model answer expanded.",close:"Close"},
+ close:"Close",
+ vyntra:{src:"/projects/vyntra.png",width:1440,height:720,open:"View marketplace",alt:"Vyntra homepage with rental search and category browsing.",gate:"ROLE CHECK",access:"ACCESS GRANTED"},
+ prep:{src:"/projects/prep-ai.png",width:1133,height:692,question:"QUESTION",answer:"MODEL ANSWER",open:"View interview Q&A",alt:"Prep AI interview questions with the Node.js model answer expanded."},
  projects:[
  {tag:"AI-powered interview preparation",description:"Generates interview questions, model answers and explanations with the Google Gemini API, based on role, domain and experience. JWT authentication protects interview history and progress tracking.",tools:"React, Node.js, Express, MongoDB, Gemini API, Tailwind CSS, Framer Motion, Axios",live:"https://prep-ai-one-lovat.vercel.app/",code:"https://github.com/Rahul-Kumar-code/prep-ai"},
  {tag:"Rental marketplace, built in a team of three",description:"Listings, bookings, profiles and rental workflows behind REST APIs, with role-based access, Razorpay payments and Cloudinary media storage.",tools:"Next.js, Node.js, Express, MongoDB, Razorpay, Cloudinary",live:"https://vyntra-sable.vercel.app/",code:"https://github.com/abhi1913ek-79ri/borrow-box"},

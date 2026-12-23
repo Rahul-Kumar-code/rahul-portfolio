@@ -4,6 +4,8 @@ import {lazy,Suspense,useEffect,useRef,useSyncExternalStore} from 'react'
 import {CatmullRomCurve3,Vector3,type Mesh} from 'three'
 import {clock,scroll} from '../../lib/scroll'
 
+const VyntraZone=lazy(()=>import('./zones/VyntraZone'))
+const nearVyntra=()=>Math.abs(scroll.getState().station-3)<1.2
 const PrepZone=lazy(()=>import('./zones/PrepZone'))
 // Load on approach from either direction, including a direct Work jump.
 const nearPrep=()=>Math.abs(scroll.getState().station-2)<1.2
@@ -21,6 +23,7 @@ function trajectory(phone:boolean){
 }
 const desktop=trajectory(false),mobile=trajectory(true)
 function Rig({onLoss}:{onLoss:()=>void}){
+ const showVyntra=useSyncExternalStore(scroll.subscribe,nearVyntra,()=>false)
  const showPrep=useSyncExternalStore(scroll.subscribe,nearPrep,()=>false)
  const pulse=useRef<Mesh>(null)
  const {advance,gl}=useThree()
@@ -67,7 +70,7 @@ function Rig({onLoss}:{onLoss:()=>void}){
   camera.position.x+=tilt.current.x*.18*amount
   camera.position.y-=tilt.current.y*.12*amount
   const prepWeight=1-Math.min(1,Math.abs(station-2)*2)
-  target.current.y+=.65*prepWeight
+  target.current.y+=.65*(prepWeight+Math.max(0,1-Math.abs(station-3)*2))
   camera.lookAt(target.current)
   // Let the pulse lead the camera on departure and meet it at each stop.
   const lead=.055*Math.sin(2*Math.PI*travel)/(stops.length-1)
@@ -85,7 +88,8 @@ function Rig({onLoss}:{onLoss:()=>void}){
   <Studio/>
   <HeroZone/>
   {showPrep&&<Suspense fallback={null}><PrepZone point={stops[2]}/></Suspense>}
-  {stops.map((point,i)=>i>0&&i!==2&&<group position={point} key={i}>
+  {showVyntra&&<Suspense fallback={null}><VyntraZone point={stops[3]}/></Suspense>}
+  {stops.map((point,i)=>i>0&&i!==2&&i!==3&&<group position={point} key={i}>
    {[0,1,2].map(layer=><mesh key={layer} position={[0,-.4-layer*.48,0]} rotation-y={i*.3+layer*.06}>
     <boxGeometry args={[3.15-layer*.22,.18,2.15]}/>
     <meshStandardMaterial color={layer===1?'#4A535A':'#F4F5F3'}/>
