@@ -7,6 +7,7 @@ export const profile = {
  paths:["/","/about","/projects/prep-ai","/projects/vyntra","/projects/attendify","/stack","/log","/contact"],
  method:"GET",about:"B.Tech Information Technology",school:"USICT, GGSIPU Delhi",dates:"2023–2027",grade:"CGPA 8.03",focus:"Focus",areas:"React, Node.js, MongoDB, DSA in C++",
  close:"Close",
+ attendify:{src:"/projects/attendify.png",width:1440,height:1000,open:"View attendance tracker",alt:"Attendify homepage with calendar illustration and attendance features.",days:"MTWTFSS",report:"ATTENDANCE REPORT",export:"EXCEL / PDF"},
  vyntra:{src:"/projects/vyntra.png",width:1440,height:720,open:"View marketplace",alt:"Vyntra homepage with rental search and category browsing.",gate:"ROLE CHECK",access:"ACCESS GRANTED"},
  prep:{src:"/projects/prep-ai.png",width:1133,height:692,question:"QUESTION",answer:"MODEL ANSWER",open:"View interview Q&A",alt:"Prep AI interview questions with the Node.js model answer expanded."},
  projects:[

@@ -4,6 +4,8 @@ import {lazy,Suspense,useEffect,useRef,useSyncExternalStore} from 'react'
 import {CatmullRomCurve3,Vector3,type Mesh} from 'three'
 import {clock,scroll} from '../../lib/scroll'
 
+const AttendifyZone=lazy(()=>import('./zones/AttendifyZone'))
+const nearAttendify=()=>Math.abs(scroll.getState().station-4)<1.2
 const VyntraZone=lazy(()=>import('./zones/VyntraZone'))
 const nearVyntra=()=>Math.abs(scroll.getState().station-3)<1.2
 const PrepZone=lazy(()=>import('./zones/PrepZone'))
@@ -23,6 +25,7 @@ function trajectory(phone:boolean){
 }
 const desktop=trajectory(false),mobile=trajectory(true)
 function Rig({onLoss}:{onLoss:()=>void}){
+ const showAttendify=useSyncExternalStore(scroll.subscribe,nearAttendify,()=>false)
  const showVyntra=useSyncExternalStore(scroll.subscribe,nearVyntra,()=>false)
  const showPrep=useSyncExternalStore(scroll.subscribe,nearPrep,()=>false)
  const pulse=useRef<Mesh>(null)
@@ -54,7 +57,8 @@ function Rig({onLoss}:{onLoss:()=>void}){
  },[advance,gl,onLoss])
  useFrame(({camera,size},delta)=>{
   const station=scroll.getState().station
-  const travel=departure(station)
+  // Give the report a short stationary beat within the same wheel gesture.
+  const travel=station>4&&station<5 ? 4+Math.max(0,(station-4.67)/.33) : departure(station)
   const t=travel/(stops.length-1)
   const phone=size.height<innerHeight*.5
   const curve=phone?mobile:desktop
@@ -62,6 +66,7 @@ function Rig({onLoss}:{onLoss:()=>void}){
   focus.getPoint(t,target.current)
   if(size.width<size.height*.77)camera.position.lerp(target.current,1-.77*size.height/size.width)
   camera.position.y+=(phone ? .65 : 1.4)*Math.max(0,1-travel)
+  target.current.y-=(phone ? .62 : .94)*Math.max(0,1-Math.abs(travel-4)*2)
   // Frame-rate independent easing only affects pointer tilt, never scroll.
   const alpha=1-Math.exp(-7*delta)
   const amount=phone?0:Math.max(0,1-travel)
@@ -89,7 +94,8 @@ function Rig({onLoss}:{onLoss:()=>void}){
   <HeroZone/>
   {showPrep&&<Suspense fallback={null}><PrepZone point={stops[2]}/></Suspense>}
   {showVyntra&&<Suspense fallback={null}><VyntraZone point={stops[3]}/></Suspense>}
-  {stops.map((point,i)=>i>0&&i!==2&&i!==3&&<group position={point} key={i}>
+  {showAttendify&&<Suspense fallback={null}><AttendifyZone point={stops[4]}/></Suspense>}
+  {stops.map((point,i)=>(i===1||i>4)&&<group position={point} key={i}>
    {[0,1,2].map(layer=><mesh key={layer} position={[0,-.4-layer*.48,0]} rotation-y={i*.3+layer*.06}>
     <boxGeometry args={[3.15-layer*.22,.18,2.15]}/>
     <meshStandardMaterial color={layer===1?'#4A535A':'#F4F5F3'}/>
@@ -104,3 +110,4 @@ export default function Scene({onLoss}:{onLoss:()=>void}){
   <Rig onLoss={onLoss}/>
  </Canvas>
 }
+

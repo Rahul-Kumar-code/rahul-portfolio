@@ -3,12 +3,12 @@ import Image from 'next/image'
 import {useRef} from 'react'
 import {profile as p} from '../../content/profile'
 
-export default function ProjectPanel({index}:{index:0|1}){
+export default function ProjectPanel({index}:{index:number}){
  const preview=useRef<HTMLDialogElement>(null)
  const notes=useRef<HTMLDialogElement>(null)
  const project=p.projects[index]
  const title=p.sections[index+2]
- const info=index===0?p.prep:p.vyntra
+ const info=[p.prep,p.vyntra,p.attendify][index]
  const notesId='case-notes-'+index
  const media=<Image src={info.src} alt={info.alt} width={info.width} height={info.height} unoptimized/>
  return <div className="project">
