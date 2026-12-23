@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@theme inline {
+ --color-fog:var(--fog);
+ --color-ceramic:var(--ceramic);
+ --color-ink:var(--ink);
+ --color-muted:var(--muted);
+ --color-signal:var(--signal);
+ --color-signal-ink:var(--signal-ink);
+ --font-sans:var(--instrument);
+ --font-mono:var(--plex);
+}
