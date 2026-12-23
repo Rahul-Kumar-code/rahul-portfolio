@@ -19,7 +19,7 @@ footer:before{top:0}
 nav,.links,.intro,.route div{display:flex;gap:3vw;justify-content:space-between}
 nav a:last-child{border-bottom:1px solid}
 button{font:inherit;background:none;border:0;color:inherit;padding:0}
-section{min-height:100svh;padding:112px var(--edge) 92px;display:flex;flex-direction:column;justify-content:center}
+.sheet{min-height:100svh;padding:112px var(--edge) 92px;display:flex;flex-direction:column;justify-content:center}
 section:nth-child(even){background:var(--ceramic)}
 .index,.route,.row>span,.status{text-transform:uppercase;color:var(--muted)}
 .index{margin-bottom:30px}
@@ -29,7 +29,7 @@ h1{font-size:clamp(3.5rem,10vw,9rem)}
 h2{font-size:clamp(2rem,5vw,4.5rem);margin-bottom:32px}
 h3,.intro,.email,#stack .row{font-size:clamp(1.2rem,1.85vw,2rem);line-height:1.25;letter-spacing:-.035em;font-weight:500}
 h3{margin-bottom:12px}
-#hero{justify-content:space-evenly;position:relative;gap:32px}
+#hero .sheet{justify-content:space-evenly;position:relative;gap:32px}
 .intro{margin-top:32px;justify-content:start;gap:var(--gap);display:grid;grid-template-columns:repeat(12,1fr)}
 .intro p{grid-column:span 6}
 .intro p+p{color:var(--muted)}
@@ -66,7 +66,37 @@ footer{gap:9px;letter-spacing:0}
 .links{gap:22px}
 .route{letter-spacing:0}
 .route div{gap:0}
-#hero{padding-bottom:136px}
+#hero .sheet{padding-bottom:136px}
 h1{overflow-wrap:anywhere}
 }
 
+
+.world{position:fixed;inset:72px 0 54px 56%;pointer-events:none;z-index:1}
+.debug{position:fixed;z-index:4;right:5vw;top:84px;color:var(--muted);font:12px var(--plex,monospace)}
+.dark .debug{color:var(--ceramic)}
+.journey .sheet{padding-right:45vw}
+.journey .route svg,.journey .route:before{display:none}
+.journey .route{border-top:var(--rule);padding-top:12px}
+.journey .intro,.journey .project{display:flex;flex-direction:column;gap:16px}
+.journey .project .row,.journey summary{padding:12px 0}
+.journey .project .links{margin-top:18px}
+.journey h1{font-size:clamp(3.5rem,10vw,9rem)}
+.journey #hero .sheet{padding-bottom:130px}
+.journey #hero .scroll{bottom:82px}
+.journey .row{grid-template-columns:minmax(110px,1fr) 3fr}
+
+@media(max-width:760px){
+ .world{inset:79px 0 auto;height:25svh;background:var(--fog)}
+ .dark .world{background:var(--ink)}
+ .debug{top:84px;right:12px;font-size:10px}
+
+ .journey .sheet{padding:calc(25svh + 104px) var(--edge) 84px}
+ .journey .row{display:flex;flex-direction:column;gap:4px}
+ .journey .index{margin-bottom:18px}
+ .journey .intro{margin-top:20px}
+ .journey .route{font-size:11px}
+ .journey #hero .sheet{gap:24px}
+ .journey :is(a,summary){scroll-margin-top:calc(25svh + 108px);scroll-margin-bottom:68px}
+}
+
+#contact .index{color:var(--fog)}
