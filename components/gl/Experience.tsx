@@ -46,7 +46,7 @@ export default function Experience(){
      event.preventDefault()
      return false
     }
-    // A long article or open drawer gets intermediate reading positions.
+    // Long sections get intermediate reading positions.
     const from=lenis.targetScroll
     const stops=tops.flatMap((top,i)=>{
      const end=(tops[i+1]??document.documentElement.scrollHeight)-innerHeight

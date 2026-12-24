@@ -20,7 +20,7 @@ export const profile = {
  {tag:"AI-powered interview preparation",contribution:"I built Prep AI independently, from the React interface and Node.js backend to the MongoDB database and Gemini API integration.",description:"Generates interview questions, model answers and explanations with the Google Gemini API, based on role, domain and experience. JWT authentication protects interview history and progress tracking.",tools:"React, Node.js, Express, MongoDB, Gemini API, Tailwind CSS, Framer Motion, Axios",live:"https://prep-ai-one-lovat.vercel.app/",code:"https://github.com/Rahul-Kumar-code/prep-ai"},
  {tag:"Rental marketplace, built in a team of three",contribution:"I developed the backend, integrated MongoDB and implemented Google sign-in using OAuth.",description:"Listings, bookings, profiles and rental workflows behind REST APIs, with role-based access, Razorpay payments and Cloudinary media storage.",tools:"Next.js, Node.js, Express, MongoDB, Razorpay, Cloudinary",live:"https://vyntra-sable.vercel.app/",code:"https://github.com/abhi1913ek-79ri/borrow-box"},
  {tag:"Smart attendance tracker, built collaboratively",contribution:"I built the entire backend in Node.js and implemented all API routes using Express.",description:"Students mark, filter and monitor attendance on a live dashboard, with JWT login and Excel and PDF report export.",tools:"MongoDB, Express, React, Node.js",live:"https://attendifyattendkarle.vercel.app/",code:"https://github.com/abhi1913ek-79ri/Attendify"}],
- part:"My part",todo:"TODO(Rahul)",media:"Project media",live:"Live",code:"Code",notes:"Case notes",questions:["Problem","Key decision","Hardest bug","What I would change"],
+ part:"My part",media:"Project media",live:"Live",code:"Code",
  stackCopy:{hint:"Select a skill to explore projects",empty:"No project listed for this skill",used:"Used in",clear:"Clear"},
  projectSkills:[
   ["React.js","Tailwind CSS","Node.js","Express.js","JWT","MongoDB"],
@@ -36,5 +36,5 @@ export const profile = {
  ["Certification","Artificial Intelligence","Edunet Foundation on IBM SkillsBuild","https://drive.google.com/file/d/10HbBCcsOwmrsmRXXA7EQohJctWmBMYTB/view"],
  ["Hackathon","Vihaan 8.0","Participant, IEEE DTU","https://drive.google.com/file/d/1c2dWrHibQhQe94t2x7gpEjxsmE8zbgNC/view"]],
  talk:"Let’s talk.",email:"rk0505469@gmail.com",
- social:[["LinkedIn","https://www.linkedin.com/in/rahul-kumar-84273134a/"],["GitHub","https://github.com/Rahul-Kumar-code"],["LeetCode","https://leetcode.com/u/Rahul_Kumar_codes/"],["Download resume","/resume.pdf"]]
+ social:[["linkedin","LinkedIn","https://www.linkedin.com/in/rahul-kumar-84273134a/"],["github","GitHub","https://github.com/Rahul-Kumar-code"],["leetcode","LeetCode","https://leetcode.com/u/Rahul_Kumar_codes/"],["download","Download resume","/resume.pdf"]] as const
 }

@@ -15,7 +15,11 @@ header:after,footer:before{content:"";position:absolute;left:var(--edge);right:v
 footer:before{top:0}
 .brand,footer span:first-child{margin-right:auto}
 .brand{font:600 1rem var(--instrument,Arial),sans-serif;letter-spacing:-.035em}
-.brand:before,.status:before{content:"";display:inline-block;width:9px;height:9px;background:var(--signal);border-radius:50%;margin-right:10px}
+.brand{display:inline-flex;align-items:center;gap:9px}
+.brand:before{content:"";width:28px;height:28px;background:center/contain no-repeat url(/icon.svg)}
+.dark .brand:before{box-shadow:0 0 0 1px var(--muted);border-radius:5px}
+@media(max-width:760px){.brand:before{width:24px;height:24px}}
+.status:before{content:"";display:inline-block;width:9px;height:9px;background:var(--signal);border-radius:50%;margin-right:10px}
 nav,.links,.intro,.route div{display:flex;gap:3vw;justify-content:space-between}
 nav a:last-child{border-bottom:1px solid}
 button{font:inherit;background:none;border:0;color:inherit;padding:0}
@@ -115,16 +119,13 @@ h1{overflow-wrap:anywhere}
 #contact .index{color:var(--fog)}
 :is(#prep-ai,#vyntra,#attendify) button{cursor:pointer;font:400 .75rem/1.5 var(--plex,monospace);color:var(--signal-ink);min-height:44px}
 :is(#prep-ai,#vyntra,#attendify) button:hover{text-decoration:underline;text-underline-offset:4px}
-:is(#prep-ai,#vyntra,#attendify) .preview,:is(#prep-ai,#vyntra,#attendify) .notes{width:100%;border-top:var(--rule);text-align:left;padding:12px 0}
+:is(#prep-ai,#vyntra,#attendify) .preview{width:100%;border-top:var(--rule);text-align:left;padding:12px 0}
 :is(#prep-ai,#vyntra,#attendify) .preview{display:flex;gap:20px;align-items:center}
 .preview img{width:132px;max-width:42%;height:auto;border-radius:2px}
 :is(#prep-ai,#vyntra,#attendify) dialog{margin:auto;padding:0 24px 24px;background:var(--ceramic);color:var(--ink);border:0;max-width:94vw;max-height:92svh;overscroll-behavior:contain}
 :is(#prep-ai,#vyntra,#attendify) dialog::backdrop{background:rgb(16 19 22/.68)}
 :is(#prep-ai,#vyntra,#attendify) dialog form{text-align:right}
 :is(#prep-ai,#vyntra,#attendify) dialog img{width:auto;max-height:78svh;max-width:100%;height:auto;object-fit:contain}
-:is(#prep-ai,#vyntra,#attendify) .drawer{margin:0 0 0 auto;height:100svh;max-height:100svh;width:min(94vw,520px);padding:24px 5vw}
-:is(#prep-ai,#vyntra,#attendify) .drawer .row{display:flex;flex-direction:column;gap:8px}
-:is(#prep-ai,#vyntra,#attendify) .drawer h3{margin:40px 0}
 html:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){
  :is(#prep-ai,#vyntra,#attendify) button{scroll-margin-block:calc(25svh + 104px) 72px}
@@ -143,7 +144,11 @@ html:has(dialog[open]){overflow:hidden}
 #log .row:after{content:"";position:absolute;left:0;top:30px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
 #contact a{position:relative;z-index:2}
 #contact a:hover{text-decoration:underline;text-underline-offset:6px}
-#contact .links{gap:18px 26px}
+#contact .links{gap:10px 26px}
+#contact .links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap}
+#contact .links svg{flex:none}
+@media(max-width:760px){#contact .links{gap:4px 16px;display:grid;grid-template-columns:repeat(2,max-content);justify-content:start}}
+@media(max-width:360px){#contact .links{display:flex}}
 #contact,.world,header,footer{transition:background-color .24s,color .24s}
 @media(max-width:760px){.matches button{margin-left:0}.skill-list{gap:4px 16px}}
 @media(prefers-reduced-motion:reduce){#contact,.world,header,footer{transition:none}}

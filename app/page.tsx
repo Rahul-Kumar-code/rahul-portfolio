@@ -1,3 +1,4 @@
+import ContactIcon from '../components/dom/ContactIcon'
 import Skills from '../components/dom/Skills'
 import ProjectPanel from '../components/dom/ProjectPanel'
 import Hud from '../components/dom/Hud'
@@ -31,6 +32,6 @@ export default function Home(){
  <section tabIndex={-1} id="stack"><div className="sheet"><Index i={5}/><h2>{p.sections[5]}</h2><Skills/></div></section>
  <section tabIndex={-1} id="log"><div className="sheet"><Index i={6}/><h2>{p.sections[6]}</h2>{p.log.map(([date,title,body,url])=><div className="row" key={title}><span>{date}</span><div><h3>{url?<a href={url}>{title} ↗</a>:title}</h3>{body}</div></div>)}</div></section>
  <section tabIndex={-1} id="contact"><div className="sheet"><Index i={7}/><h2>{p.talk}</h2><a className="email" href={'mailto:'+p.email}>{p.email}</a>
- <div className="links">{p.social.map(([label,url])=><a key={label} href={url} download={url.endsWith('.pdf')}>{label} ↗</a>)}</div><div className="status">{p.ok}</div></div></section>
+ <div className="links">{p.social.map(([icon,label,url])=><a key={label} href={url} download={url.endsWith('.pdf')}><ContactIcon name={icon}/><span>{label} ↗</span></a>)}</div><div className="status">{p.ok}</div></div></section>
  </main></>
 }
